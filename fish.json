@@ -1,0 +1,27 @@
+<script>
+  // Добавили поле img с ссылками на картинки
+  const fishes = [
+    { name: "Гуппи", category: "Живородящие", price: 120, unit: "руб/пара", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Guppy_032.jpg/320px-Guppy_032.jpg" },
+    { name: "Неон голубой", category: "Харациновые", price: 90, unit: "руб/шт", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Paracheirodon_innesi_%28Neon_tetra%29.jpg/320px-Paracheirodon_innesi_%28Neon_tetra%29.jpg" },
+    { name: "Скалярия", category: "Цихлиды", price: 350, unit: "руб/шт", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Pterophyllum_scalare.jpg/320px-Pterophyllum_scalare.jpg" },
+    { name: "Барбус суматранский", category: "Карповые", price: 150, unit: "руб/шт", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Puntigrus_tetrazona.jpg/320px-Puntigrus_tetrazona.jpg" },
+    { name: "Золотая рыбка", category: "Карповые", price: 400, unit: "руб/шт", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Carassius_auratus_1.jpg/320px-Carassius_auratus_1.jpg" },
+    { name: "Сомик коридорас", category: "Сомы", price: 180, unit: "руб/шт", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Corydoras_paleatus.jpg/320px-Corydoras_paleatus.jpg" },
+    { name: "Петушок", category: "Лабиринтовые", price: 320, unit: "руб/шт", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Betta_splendens_male.jpg/320px-Betta_splendens_male.jpg" },
+    { name: "Моллинезия", category: "Живородящие", price: 140, unit: "руб/шт", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Poecilia_sphenops.jpg/320px-Poecilia_sphenops.jpg" },
+    { name: "Креветка вишня", category: "Креветки", price: 80, unit: "руб/шт", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Neocaridina_heteropoda_var._red.jpg/320px-Neocaridina_heteropoda_var._red.jpg" },
+    { name: "Анубиас нана", category: "Растения", price: 450, unit: "руб/куст", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Anubias_barteri_var._nana.jpg/320px-Anubias_barteri_var._nana.jpg" }
+  ];
+
+  const container = document.getElementById('catalog-list');
+  if (container) {
+    container.innerHTML = fishes.map(item => `
+      <article class="card">
+        <img src="${item.img}" alt="${item.name}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 10px;">
+        <h3>${item.name}</h3>
+        <p class="author">${item.category}</p>
+        <p class="meta">${item.price} ${item.unit}</p>
+      </article>
+    `).join('');
+  }
+</script>

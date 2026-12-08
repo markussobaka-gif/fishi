@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформить заказ — АкваМир</title>
+  
+  <style>
+    /* ---------- БАЗОВЫЕ СТИЛИ ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6; 
+      color: #01090c;
+      background-image: url("https://images.pexels.com/photos/5250849/pexels-photo-5250849.jpeg?cs=srgb&dl=pexels-mirto-kon-646749-5250849.jpg&fm=jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .site-nav { background: #095472; position: sticky; top: 0; z-index: 100; }
+    .site-nav ul {
+      list-style: none; display: flex; flex-wrap: wrap;
+      justify-content: center; max-width: 1100px; margin: 0 auto;
+    }
+    .site-nav li { flex: 1 1 auto; }
+    .site-nav a {
+      display: block; padding: 1rem 1.2rem; color: #d5f4ee;
+      text-decoration: none; text-align: center; font-weight: 500;
+      transition: background .2s;
+    }
+    .site-nav a:hover { background: #093942; }
+    .site-nav a.active { background: #00d9ff; color: #4d5572; font-weight: 700; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+    
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #ffffff; text-shadow: 1px 1px 3px rgba(0,0,0,0.4); }
+
+    .to-top {
+      display: inline-block; margin-top: 2rem; padding: .5rem 1rem;
+      background: #145a83; color: #fff; text-decoration: none; border-radius: 4px;
+    }
+    .to-top:hover { background: #14697a; }
+
+    /* ---------- СТИЛИ ДЛЯ ФОРМЫ ---------- */
+    .form-card {
+      background: rgba(255, 255, 255, 0.95); /* Белая подложка, чтобы поля были видны на воде */
+      border-radius: 10px; 
+      padding: 2rem;
+      max-width: 600px; 
+      margin: 0 auto; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .form-row { 
+      margin-bottom: 1.2rem; 
+      display: flex; 
+      flex-direction: column; 
+    }
+    
+    .form-row label { 
+      font-weight: 600; 
+      margin-bottom: .4rem; 
+      color: #0d4f5c; 
+    }
+    
+    .form-row input[type="text"],
+    .form-row input[type="number"],
+    .form-row textarea {
+      padding: .7rem; 
+      border: 1px solid #a9cfc9; 
+      border-radius: 6px; 
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus {
+      outline: 2px solid #00d9ff;
+      border-color: #00d9ff;
+    }
+
+    .radio-group { 
+      display: flex; 
+      gap: 1.2rem; 
+      flex-wrap: wrap; 
+      margin-top: 5px;
+    }
+    
+    .radio-group label { 
+      font-weight: 400; 
+      display: flex; 
+      align-items: center; 
+      gap: .3rem; 
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      background: #00d9ff; 
+      color: #0d4f5c; 
+      border: none;
+      padding: .9rem 2rem; 
+      font-size: 1.1rem; 
+      font-weight: 700;
+      border-radius: 6px; 
+      cursor: pointer; 
+      width: 100%;
+      font-family: inherit;
+      transition: background .2s;
+    }
+    
+    button[type="submit"]:hover { 
+      background: #00b8d9; 
+    }
+
+    /* ---------- АДАПТИВНОСТЬ ---------- */
+    @media (max-width: 700px) {
+      .site-nav ul { flex-direction: column; }
+      .site-nav a { padding: .8rem; border-bottom: 1px solid #14697a; }
+      h1 { font-size: 1.5rem; }
+      .form-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">О магазине</a></li>
+      <li><a href="catalog.html">Каталог</a></li>
+      <li><a href="student.html">Студент</a></li>
+      <li><a href="order.html" class="active">Оформить заказ</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 id="top">Заказ рыб и растений</h1>
+
+    <!-- Форма оформлена в белую карточку -->
+    <form class="form-card" action="https://formspree.io/f/ВАШ_ID" method="POST">
+      
+      <div class="form-row">
+        <label for="fish_name">Рыба или растение *</label>
+        <input type="text" id="fish_name" name="fish_name"
+               value="Гуппи" required>
+      </div>
+
+      <div class="form-row">
+        <label for="customer_name">Ваше имя *</label>
+        <input type="text" id="customer_name" name="customer_name"
+               placeholder="Иван" required>
+      </div>
+
+      <div class="form-row">
+        <label for="customer_phone">Телефон *</label>
+        <input type="text" id="customer_phone" name="customer_phone"
+               placeholder="+7 900 000-00-00" required>
+      </div>
+
+      <div class="form-row">
+        <label for="quantity">Количество, шт *</label>
+        <input type="number" id="quantity" name="quantity"
+               min="1" max="50" value="2" required>
+      </div>
+
+      <div class="form-row">
+        <span>Способ получения *</span>
+        <div class="radio-group">
+          <label><input type="radio" name="delivery" value="pickup" checked> Самовывоз</label>
+          <label><input type="radio" name="delivery" value="courier"> Курьер по городу</label>
+          <label><input type="radio" name="delivery" value="post"> Почтой (термопакет)</label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" name="comment" rows="3"
+                  placeholder="Например: нужны 2 самца и 3 самки"></textarea>
+      </div>
+
+      <button type="submit">Отправить заказ</button>
+    </form>
+
+    <a href="#top" class="to-top">↑ К началу страницы</a>
+  </main>
+
+</body>
+</html>

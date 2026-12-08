@@ -1,0 +1,22 @@
+
+
+{
+  "student": {
+    "name": "Артамонова Ксения Юрьевна",
+    "email": "kyartamonova@eedu.hse.com",
+    "photo": "img/student.jpg",
+    "control1": "https://example.com/control1.pdf",
+    "control2": "https://example.com/control2.pdf"
+  },
+  "program": {
+    "title": "Дизайн",
+    "description": "я учуся на CGI.",
+    "url": "https://design.hse.ru/?ysclid=mxf5qnu9cp441411882"
+  },
+  "head": {
+    "name": "Мещеряков Арсений Владимирович",
+    "phone": "+7(495) 772-9590",
+    "photo": "img/head.jpg",
+    "page": "https://www.hse.ru/org/persons/67945971/"
+  }
+}

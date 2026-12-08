@@ -1,0 +1,157 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — Фишы</title>
+  
+  <style>
+    /* ---------- БАЗОВЫЕ СТИЛИ (ВАШ ДИЗАЙН) ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6; 
+      color: #01090c;
+      /* ВАШ ФОН С ВОДОЙ */
+      background-image: url("https://images.pexels.com/photos/5250849/pexels-photo-5250849.jpeg?cs=srgb&dl=pexels-mirto-kon-646749-5250849.jpg&fm=jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .site-nav { background: #095472; position: sticky; top: 0; z-index: 100; }
+    .site-nav ul {
+      list-style: none; display: flex; flex-wrap: wrap;
+      justify-content: center; max-width: 1100px; margin: 0 auto;
+    }
+    .site-nav li { flex: 1 1 auto; }
+    .site-nav a {
+      display: block; padding: 1rem 1.2rem; color: #d5f4ee;
+      text-decoration: none; text-align: center; font-weight: 500;
+      transition: background .2s;
+    }
+    .site-nav a:hover { background: #093942; }
+    .site-nav a.active { background: #00d9ff; color: #4d5572; font-weight: 700; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+    
+    /* Белые заголовки для читаемости на фоне воды */
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #ffffff; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+    
+    .to-top {
+      display: inline-block; margin-top: 2rem; padding: .5rem 1rem;
+      background: #145a83; color: #fff; text-decoration: none; border-radius: 4px;
+    }
+    .to-top:hover { background: #14697a; }
+
+    /* ---------- СЕТКА И КАРТОЧКИ (ТО, ЧТО ВЫ ПРОСИЛИ) ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Картинка внутри карточки */
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover; /* Картинка не растягивается, а аккуратно обрезается */
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+      color: #0d4f5c;
+    }
+    
+    .card .author {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .card .meta {
+      font-weight: bold;
+      color: #000;
+      margin-top: auto;
+      font-size: 1.1rem;
+    }
+
+    /* ---------- АДАПТИВНОСТЬ ---------- */
+    @media (max-width: 700px) {
+      .site-nav ul { flex-direction: column; }
+      .site-nav a { padding: .8rem; border-bottom: 1px solid #14697a; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">О магазине</a></li>
+      <li><a href="catalog.html" class="active">Каталог</a></li>
+      <li><a href="student.html">Студент</a></li>
+      <li><a href="order.html">Оформить заказ</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 id="top">Каталог аквариумных рыб и растений</h1>
+    
+    <!-- Сюда JS вставит карточки -->
+    <div class="cards" id="catalog-list"></div>
+    
+    <a href="#top" class="to-top">↑ К началу страницы</a>
+  </main>
+
+  <script>
+    // Встроенные данные о рыбах
+    const fishes = [
+      { name: "Гуппи", category: "Живородящие", price: 120, unit: "руб/пара", img: "https://www.aqua-shop.ru/images/goods/A5p03.jpg" },
+      { name: "Неон голубой", category: "Харациновые", price: 90, unit: "руб/шт", img: "https://cdn-sh1.vigbo.com/shops/b2aba57ab9fed239a3cab3f0e8c2c62e/products/20429541/images/2-edc82619f37c826d5e5ca71b0754dc98.jpg" },
+      { name: "Скалярия", category: "Цихлиды", price: 350, unit: "руб/шт", img: "https://exomenu.ru/images/detailed/285/Скалярия_платиновая_белая__S___Pterophyllum_scalare__3.jpg" },
+      { name: "Барбус суматранский", category: "Карповые", price: 150, unit: "руб/шт", img: "https://panda-zoo.com/upload/iblock/bb5/belxknpkbrlk96348hjeseup1agkc3d7.jpg" },
+      { name: "Золотая рыбка", category: "Карповые", price: 400, unit: "руб/шт", img: "https://exomenu.ru/images/detailed/316/handled_IMG_0366_1080_1920_80.jpg" },
+      { name: "Сомик коридорас", category: "Сомы", price: 180, unit: "руб/шт", img: "https://avatars.mds.yandex.net/i?id=f80b8d9938b498d6ab5820840d2b4a62_l-9233306-images-thumbs&n=13" },
+      { name: "Петушок", category: "Лабиринтовые", price: 320, unit: "руб/шт", img: "https://aquavid.ru/image/catalog/tovary/akvariumistika/akvariumnue-rybki/labirintovye/petushok-super-delta-sinij.jpg" },
+      { name: "Моллинезия", category: "Живородящие", price: 140, unit: "руб/шт", img: "https://avatars.mds.yandex.net/i?id=f7ab4a9848ae4f8f08e1f6a1d4d44d3b9e58dcf4-5279184-images-thumbs&n=13" },
+      { name: "Креветка вишня", category: "Креветки", price: 80, unit: "руб/шт", img: "https://avatars.mds.yandex.net/i?id=5c204e859750a744c34814ea38ed68f9_l-5292157-images-thumbs&n=13" },
+      { name: "Маркуша", category: "шлепа", price: 10000000000009000000000, unit: "руб/пес", img: "img/5244781610115212742.jpg" }
+
+    ];
+
+
+    // Рисуем карточки
+    const container = document.getElementById('catalog-list');
+    if (container) {
+      container.innerHTML = fishes.map(item => `
+        <article class="card">
+          <img src="${item.img}" alt="${item.name}">
+          <h3>${item.name}</h3>
+          <p class="author">${item.category}</p>
+          <p class="meta">${item.price} ${item.unit}</p>
+        </article>
+      `).join('');
+    }
+  </script>
+
+</body>
+</html>
