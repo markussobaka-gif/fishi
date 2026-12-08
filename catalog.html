@@ -8,14 +8,14 @@
   <title>Каталог — Фишы</title>
   
   <style>
-    /* ---------- БАЗОВЫЕ СТИЛИ (ВАШ ДИЗАЙН) ---------- */
+   
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6; 
       color: #01090c;
-      /* ВАШ ФОН С ВОДОЙ */
+      /*ФОН С ВОДОЙ */
       background-image: url("https://images.pexels.com/photos/5250849/pexels-photo-5250849.jpeg?cs=srgb&dl=pexels-mirto-kon-646749-5250849.jpg&fm=jpg");
       background-size: cover;
       background-position: center;
@@ -39,7 +39,7 @@
 
     .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
     
-    /* Белые заголовки для читаемости на фоне воды */
+    
     h1 { font-size: 2rem; margin-bottom: 1rem; color: #ffffff; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
     
     .to-top {
@@ -48,7 +48,7 @@
     }
     .to-top:hover { background: #14697a; }
 
-    /* ---------- СЕТКА И КАРТОЧКИ (ТО, ЧТО ВЫ ПРОСИЛИ) ---------- */
+   
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -69,7 +69,7 @@
     .card img {
       width: 100%;
       height: 160px;
-      object-fit: cover; /* Картинка не растягивается, а аккуратно обрезается */
+      object-fit: cover; 
       border-radius: 6px;
       margin-bottom: 12px;
     }
@@ -116,7 +116,7 @@
   <main class="container">
     <h1 id="top">Каталог аквариумных рыб и растений</h1>
     
-    <!-- Сюда JS вставит карточки -->
+
     <div class="cards" id="catalog-list"></div>
     
     <a href="#top" class="to-top">↑ К началу страницы</a>
@@ -139,7 +139,6 @@
     ];
 
 
-    // Рисуем карточки
     const container = document.getElementById('catalog-list');
     if (container) {
       container.innerHTML = fishes.map(item => `
