@@ -91,7 +91,7 @@
     .profile-card a { color: #145a83; text-decoration: none; }
     .profile-card a:hover { text-decoration: underline; }
 
-    /* Плашка, если менеджера нет */
+    
     .no-manager {
       text-align: center; 
       color: #ffffff; 
@@ -133,13 +133,13 @@
 
     <section id="program">
       <h2>Образовательная программа</h2>
-      <!-- Сюда скрипт вставит данные о программе -->
+      
       <div id="program-info"><p style="color:white;">Загрузка данных...</p></div>
     </section>
 
     <section id="people">
       <h2>Участники</h2>
-      <!-- Сюда скрипт вставит карточки -->
+      
       <div class="profile-grid" id="people-grid"></div>
       
       <!-- Текст про отсутствие менеджера -->
@@ -164,11 +164,11 @@
       email: "kyartamonova@eedu.hse.com",
       photo: "img/student.jpg",
       control1: "https://markussobaka-gif.github.io/lem/",
-      control2: "https://example.com/control2.pdf"
+      control2: "https://markussobaka-gif.github.io/fishi/index.html"
     },
     head: {
       name: "Мещеряков Арсений Владимирович",
-      phone: "+7(495) 772-9590", // Добавил телефон
+      phone: "+7(495) 772-9590", 
       photo: "https://design-mate.ru/upload/images/post/post_12963_cover.jpg?1746420126",
       page: "https://www.hse.ru/org/persons/67945971/"
     }
@@ -196,12 +196,12 @@
       { 
         role: 'Руководитель программы', 
         data: STUDENT_DATA.head, 
-        // Добавляем телефон для руководителя
+        
         extra: `<p>Тел: ${STUDENT_DATA.head.phone}</p><p><a href="${STUDENT_DATA.head.page}" target="_blank">Страница руководителя</a></p>` 
       }
     ];
 
-    // Рисуем карточки
+    
     peopleGrid.innerHTML = people.map(p => `
       <div class="profile-card">
         <img src="${p.data.photo}" alt="${p.data.name}">
