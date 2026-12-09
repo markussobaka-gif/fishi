@@ -91,7 +91,6 @@
     .profile-card a { color: #145a83; text-decoration: none; }
     .profile-card a:hover { text-decoration: underline; }
 
-    
     .no-manager {
       text-align: center; 
       color: #ffffff; 
@@ -142,7 +141,6 @@
       
       <div class="profile-grid" id="people-grid"></div>
       
-      <!-- Текст про отсутствие менеджера -->
       <div class="no-manager">
         * Менеджера нет
       </div>
@@ -152,66 +150,67 @@
   </main>
 
   <script>
-  // мои данные
-  const STUDENT_DATA = {
-    program: {
-      title: "Дизайн",
-      description: "Я учусь на CGI.",
-      url: "https://design.hse.ru/?ysclid=mxf5qnu9cp441411882"
-    },
-    student: {
-      name: "Артамонова Ксения Юрьевна",
-      email: "kyartamonova@eedu.hse.com",
-      photo: "img/student.jpg",
-      control1: "https://markussobaka-gif.github.io/lem/",
-      control2: "https://markussobaka-gif.github.io/fishi/index.html"
-    },
-    head: {
-      name: "Мещеряков Арсений Владимирович",
-      phone: "+7(495) 772-9590", 
-      photo: "https://design-mate.ru/upload/images/post/post_12963_cover.jpg?1746420126",
-      page: "https://www.hse.ru/org/persons/67945971/"
-    }
-  };
-
-  // 1. Вывод программы
-  const programDiv = document.getElementById('program-info');
-  if (programDiv) {
-    programDiv.innerHTML = `
-      <p><strong>${STUDENT_DATA.program.title}</strong></p>
-      <p>${STUDENT_DATA.program.description}</p>
-      <p><a href="${STUDENT_DATA.program.url}" target="_blank">Сайт образовательной программы</a></p>
-    `;
-  }
-
-  // 2. Вывод карточек людей
-  const peopleGrid = document.getElementById('people-grid');
-  if (peopleGrid) {
-    const people = [
-      { 
-        role: 'Студент', 
-        data: STUDENT_DATA.student, 
-        extra: `<p><a href="${STUDENT_DATA.student.control1}" target="_blank">Контрольная 1</a> · <a href="${STUDENT_DATA.student.control2}" target="_blank">Контрольная 2</a></p>` 
-      },
-      { 
-        role: 'Руководитель программы', 
-        data: STUDENT_DATA.head, 
+    // Ждем, пока загрузится страница, затем скачиваем JSON
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // 1. Скачиваем файл student.json
+        const response = await fetch('student.json');
         
-        extra: `<p>Тел: ${STUDENT_DATA.head.phone}</p><p><a href="${STUDENT_DATA.head.page}" target="_blank">Страница руководителя</a></p>` 
-      }
-    ];
+        // 2. Проверяем, что файл найден (если нет - выбросит ошибку)
+        if (!response.ok) throw new Error('Файл JSON не найден');
+        
+        // 3. Превращаем текст в объект
+        const STUDENT_DATA = await response.json();
 
-    
-    peopleGrid.innerHTML = people.map(p => `
-      <div class="profile-card">
-        <img src="${p.data.photo}" alt="${p.data.name}">
-        <h3>${p.role}</h3>
-        <p><strong>${p.data.name}</strong></p>
-        <p><a href="mailto:${p.data.email || ''}">${p.data.email || ''}</a></p>
-        ${p.extra}
-      </div>
-    `).join('');
-  }
-</script>
+        // --- Вывод программы ---
+        const programDiv = document.getElementById('program-info');
+        if (programDiv) {
+          programDiv.innerHTML = `
+            <div class="info-box">
+              <p><strong>${STUDENT_DATA.program.title}</strong></p>
+              <p>${STUDENT_DATA.program.description}</p>
+              <p><a href="${STUDENT_DATA.program.url}" target="_blank">Сайт образовательной программы</a></p>
+            </div>
+          `;
+        }
+
+        // --- Вывод карточек ---
+        const peopleGrid = document.getElementById('people-grid');
+        if (peopleGrid) {
+          const people = [
+            { 
+              role: 'Студент', 
+              data: STUDENT_DATA.student, 
+              extra: `<p><a href="${STUDENT_DATA.student.control1}" target="_blank">Контрольная 1</a> · <a href="${STUDENT_DATA.student.control2}" target="_blank">Контрольная 2</a></p>` 
+            },
+            { 
+              role: 'Руководитель программы', 
+              data: STUDENT_DATA.head, 
+              extra: `<p>Тел: ${STUDENT_DATA.head.phone}</p><p><a href="${STUDENT_DATA.head.page}" target="_blank">Страница руководителя</a></p>` 
+            }
+          ];
+
+          peopleGrid.innerHTML = people.map(p => `
+            <div class="profile-card">
+              <img src="${p.data.photo}" alt="${p.data.name}">
+              <h3>${p.role}</h3>
+              <p><strong>${p.data.name}</strong></p>
+              <p><a href="mailto:${p.data.email || ''}">${p.data.email || ''}</a></p>
+              ${p.extra}
+            </div>
+          `).join('');
+        }
+
+      } catch (error) {
+        // Если произошла ошибка (например, файл не найден), выводим её
+        console.error('Ошибка загрузки:', error);
+        document.getElementById('program-info').innerHTML = `
+          <div class="info-box" style="color: red; font-weight: bold;">
+            Ошибка: Не удалось загрузить данные. Убедитесь, что файл student.json лежит рядом с этой страницей.
+          </div>
+        `;
+      }
+    });
+  </script>
 </body>
 </html>
