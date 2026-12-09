@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <p><a href="${d.manager.page}" target="_blank">Страница менеджера</a></p>` }
     ];
 
-    document.getElementById('people-grid').innerHTML = people.map(p => `
+    document.getElementById('abc').innerHTML = people.map(p => `
       <div class="profile-card">
         <img src="${p.data.photo}" alt="${p.data.name}">
         <h3>${p.role}</h3>
