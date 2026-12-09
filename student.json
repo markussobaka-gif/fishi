@@ -1,22 +1,20 @@
-
-
 {
+  "program": {
+    "title": "Дизайн",
+    "description": "Я учусь на CGI.",
+    "url": "https://design.hse.ru/?ysclid=mxf5qnu9cp441411882"
+  },
   "student": {
     "name": "Артамонова Ксения Юрьевна",
     "email": "kyartamonova@eedu.hse.com",
     "photo": "img/student.jpg",
-    "control1": "https://example.com/control1.pdf",
-    "control2": "https://example.com/control2.pdf"
-  },
-  "program": {
-    "title": "Дизайн",
-    "description": "я учуся на CGI.",
-    "url": "https://design.hse.ru/?ysclid=mxf5qnu9cp441411882"
+    "control1": "https://markussobaka-gif.github.io/lem/",
+    "control2": "https://markussobaka-gif.github.io/fishi/index.html"
   },
   "head": {
     "name": "Мещеряков Арсений Владимирович",
     "phone": "+7(495) 772-9590",
-    "photo": "img/head.jpg",
+    "photo": "https://design-mate.ru/upload/images/post/post_12963_cover.jpg?1746420126",
     "page": "https://www.hse.ru/org/persons/67945971/"
   }
 }
