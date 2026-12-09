@@ -150,16 +150,16 @@
   </main>
 
   <script>
-    // Ждем, пока загрузится страница, затем скачиваем JSON
+    
     document.addEventListener('DOMContentLoaded', async () => {
       try {
-        // 1. Скачиваем файл student.json
+      
         const response = await fetch('student.json');
         
-        // 2. Проверяем, что файл найден (если нет - выбросит ошибку)
+        
         if (!response.ok) throw new Error('Файл JSON не найден');
         
-        // 3. Превращаем текст в объект
+        
         const STUDENT_DATA = await response.json();
 
         // --- Вывод программы ---
@@ -202,7 +202,7 @@
         }
 
       } catch (error) {
-        // Если произошла ошибка (например, файл не найден), выводим её
+        
         console.error('Ошибка загрузки:', error);
         document.getElementById('program-info').innerHTML = `
           <div class="info-box" style="color: red; font-weight: bold;">
